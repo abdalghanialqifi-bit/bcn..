@@ -1,0 +1,31 @@
+---
+import type { Topic } from '../../data/types';
+import { topicHref } from '../../data/topics';
+interface Props { topics: Topic[]; counts?: Record<string, number> }
+const { topics } = Astro.props;
+const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<div class="tiles" role="list" aria-label="Specializations">
+  {topics.map((t) => (
+    <div class="tile flip" role="listitem" data-accent={t.accent} data-flip>
+      <div class="flip-inner">
+        <button type="button" class="flip-face front" data-flip-open aria-expanded="false" aria-label={`${t.title}: read a short introduction`}>
+          <span class="tile-mono" aria-hidden="true">{t.monogram}</span>
+          <span class="tile-name">{t.title}</span>
+          <span class="tile-foot">
+            <span class="tile-count">Tap to read more</span>
+            <span class="tile-go" aria-hidden="true" set:html={arrow} />
+          </span>
+        </button>
+        <div class="flip-face back" inert>
+          <h3 class="flip-title">{t.title}</h3>
+          <p class="flip-intro">{t.intro ?? t.description}</p>
+          <div class="flip-actions">
+            <a class="flip-open" href={topicHref(t)}>Open section</a>
+            <button type="button" class="flip-close" data-flip-close>Back</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
